@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Muhammad Ali Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #080812;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .admin-login {
+            width: 90%;
+            max-width: 420px;
+            padding: 40px;
+            background: #11111f;
+            border: 1px solid #292943;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .admin-login h1 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .admin-login h1 span {
+            color: #a855f7;
+        }
+
+        .admin-login p {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .admin-login input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 16px;
+            border: 1px solid #292943;
+            border-radius: 8px;
+            background: #080812;
+            color: white;
+            outline: none;
+        }
+
+        .admin-login button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #9333ea, #3b82f6);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #loginStatus {
+            margin-top: 18px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="admin-login">
+
+        <h1>Admin <span>Login</span></h1>
+
+        <p>Login to manage your portfolio messages.</p>
+
+        <form id="loginForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Admin Username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Admin Password"
+                required
+            >
+
+            <button type="submit">
+                Login to Dashboard
+            </button>
+
+            <p id="loginStatus"></p>
+
+        </form>
+
+    </div>
+
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+
+        const loginStatus = document.getElementById("loginStatus");
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            loginStatus.textContent = "Checking login...";
+
+            try {
+
+                const response = await fetch(
+                    "http://127.0.0.1:5000/api/admin/login",
+                    {
+                        method: "POST",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            username: document.getElementById("username").value,
+                            password: document.getElementById("password").value
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Login failed");
+                }
+
+                loginStatus.style.color = "#86efac";
+                loginStatus.textContent = "Login successful!";
+
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+
+                loginStatus.style.color = "#f87171";
+                loginStatus.textContent = error.message;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
